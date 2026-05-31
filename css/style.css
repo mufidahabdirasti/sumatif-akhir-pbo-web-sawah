@@ -1,0 +1,165 @@
+/* ========================================
+   SAWAH MBAY — Custom Stylesheet
+   ======================================== */
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(132, 204, 22, 0.3);
+  color: #d9f99d;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Keyframes ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-15px) rotate(5deg); }
+  75%      { transform: translateY(10px) rotate(-3deg); }
+}
+
+@keyframes grainRise {
+  0%  { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100%{ transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50%      { transform: translateX(-25px) scaleY(1.1); }
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 4rem; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Animation Classes ---- */
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-left {
+  opacity: 0;
+  animation: fadeInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-right {
+  opacity: 0;
+  animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.wave-line {
+  animation: wave 8s ease-in-out infinite;
+}
+
+/* ---- Shimmer Text ---- */
+.shimmer-text {
+  background: linear-gradient(90deg, #d9f99d, #dcfce7, #d9f99d);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ---- Tron Grid ---- */
+.tron-grid {
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.08) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  animation: gridScroll 4s linear infinite;
+}
+
+/* ---- Grain Particles ---- */
+.grain-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  font-size: 1rem;
+  animation: grainRise linear infinite;
+}
+
+/* ---- Scroll Animation ---- */
+.scroll-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Gallery ---- */
+.gallery-item {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+  z-index: 10;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* ---- Progress Bar ---- */
+.progress-bar {
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Tab Content ---- */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ---- Toast ---- */
+.toast {
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.show {
+  transform: translateX(0);
+}
